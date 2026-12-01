@@ -519,9 +519,11 @@ private:
 	UFUNCTION(NetMulticast, Reliable)
 	void MulticastStartMantling(const FAlsMantlingParameters& Parameters);
 
+protected:
+	// Protected rather than private so a subclass can mantle onto a target it picks itself, where the ledge trace
+	// would find another one.
 	void StartMantlingImplementation(const FAlsMantlingParameters& Parameters);
 
-protected:
 	UFUNCTION(BlueprintNativeEvent, Category = "Als Character")
 	UAlsMantlingSettings* SelectMantlingSettings(EAlsMantlingType MantlingType);
 
